@@ -56,7 +56,7 @@ class ClinkDevRoot(shared.Root):
                  **kwargs):
 
         # Set the FEB firmware Version lock = https://github.com/slaclab/cameralink-gateway/blob/master/firmware/targets/shared_version.mk
-        self.FebVersionLock = 0x08020000
+        self.FebVersionLock = 0x09000000
 
         # Set the PCIe firmware Version lock = https://github.com/slaclab/lcls2-pgp-pcie-apps/blob/master/firmware/targets/shared_config.mk
         self.PcieVersionLock = 0x04050000
