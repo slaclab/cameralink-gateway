@@ -1,5 +1,5 @@
-# Define Firmware Version: v8.2.0.0
-export PRJ_VERSION = 0x08020000
+# Define Firmware Version: v9.0.0.0
+export PRJ_VERSION = 0x09000000
 
 # Define release
 ifndef RELEASE

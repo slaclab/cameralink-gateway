@@ -94,7 +94,7 @@ ClinkDevRoot:
             TriggerDelay: 42
             TriggerSource: EVR
           ###################
-          EvrV2CoreTriggers:
+          EvrV2CoreChannels:
           ###################
             EvrV2ChannelReg[:]:
               EnableReg: True
@@ -103,14 +103,5 @@ ClinkDevRoot:
               RateSel: 1 #  10 Hz
               DestType: All
               DestSel: 0x0
-            ###################
-            EvrV2TriggerReg[:]:
-              EnableTrig: True
-              Source: 0x0
-              Polarity: Rising
-              ComplEn: Disabled
-              ComplAnd: LogicOR
-              Delay: 0x0
-              Width: 0x1
             ###################
     #########################################################################################################
