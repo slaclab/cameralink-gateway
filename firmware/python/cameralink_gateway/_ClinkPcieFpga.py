@@ -82,8 +82,14 @@ class ClinkPcieFpga(pr.Device):
         if not self.AxiPcieCore.AxiVersion.ImageName.get().endswith('_EXTREF'):
             return
 
+        # Varium C1100: firmware loads the Si5394 LCLS-II image at power-up (OUT1 = 185.714 MHz)
+        if hasattr(self.AxiPcieCore, 'Si5394'):
+            if clkSel != 1:
+                raise ValueError(f'{self.path}: C1100 _EXTREF firmware only supports LCLS-II timing (ClkSel=1)')
+            return
+
         if not hasattr(self.AxiPcieCore, 'Si570'):
-            raise ValueError(f'{self.path}: _EXTREF firmware requires pcieBoardType=XilinxKcu1500 to program the Si570 timing reference')
+            raise ValueError(f'{self.path}: _EXTREF firmware requires pcieBoardType=XilinxKcu1500 or XilinxVariumC1100 to set the timing reference')
 
         si570 = self.AxiPcieCore.Si570
         freq  = EXTREF_FREQ_C[clkSel]

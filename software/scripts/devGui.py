@@ -140,7 +140,7 @@ if __name__ == "__main__":
         type     = str,
         required = False,
         default  = None,
-        help     = "define the type of PCIe card, used to select I2C mapping. Options: [none or SlacPgpCardG4 or XilinxKcu1500]",
+        help     = "define the type of PCIe card, used to select I2C mapping. Options: [none or SlacPgpCardG4 or XilinxKcu1500 or XilinxVariumC1100]",
     )
 
     parser.add_argument(
