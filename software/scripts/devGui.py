@@ -83,7 +83,7 @@ if __name__ == "__main__":
         "--startupMode",
         type     = argBool,
         required = False,
-        default  = False, # Default: False = LCLS-I timing mode
+        default  = True, # Default: True = LCLS-II timing mode
         help     = "False = LCLS-I timing mode, True = LCLS-II timing mode",
     )
 
