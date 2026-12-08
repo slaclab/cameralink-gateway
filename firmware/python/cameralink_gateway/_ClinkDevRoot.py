@@ -59,7 +59,7 @@ class ClinkDevRoot(shared.Root):
         self.FebVersionLock = 0x09000000
 
         # Set the PCIe firmware Version lock = https://github.com/slaclab/lcls2-pgp-pcie-apps/blob/master/firmware/targets/shared_config.mk
-        self.PcieVersionLock = 0x04050000
+        self.PcieVersionLock = 0x04060000
 
         # Set local variables
         self.laneConfig     = laneConfig
@@ -509,29 +509,39 @@ class ClinkDevRoot(shared.Root):
                 # Useful pointer
                 timingRx = self.ClinkPcie.Hsio.TimingRx
 
-                # Start up the timing system = LCLS-II mode
-                if self.startupMode:
+                # Timing mode changes go through ClinkPcieFpga.SetExtRefClk(), which raises
+                # on _EXTREF firmware if the timing reference cannot be set (KCU1500 or C1100).
+                # Stop the root on failure so the process exits instead of leaving threads running.
+                try:
 
-                    # Set the default to  LCLS-II mode
-                    defaultFile = ['config/defaults_LCLS-II.yml']
+                    # Start up the timing system = LCLS-II mode
+                    if self.startupMode:
 
-                    # Startup in LCLS-II mode
-                    if self.standAloneMode:
-                        timingRx.ConfigureXpmMini()
+                        # Set the default to  LCLS-II mode
+                        defaultFile = ['config/defaults_LCLS-II.yml']
+
+                        # Startup in LCLS-II mode
+                        if self.standAloneMode:
+                            timingRx.ConfigureXpmMini()
+                        else:
+                            timingRx.ConfigLclsTimingV2()
+
+                    # Else LCLS-I mode
                     else:
-                        timingRx.ConfigLclsTimingV2()
 
-                # Else LCLS-I mode
-                else:
+                        # Set the default to  LCLS-I mode
+                        defaultFile = ['config/defaults_LCLS-I.yml']
 
-                    # Set the default to  LCLS-I mode
-                    defaultFile = ['config/defaults_LCLS-I.yml']
+                        # Startup in LCLS-I mode
+                        if self.standAloneMode:
+                            timingRx.ConfigureTpgMiniStream()
+                        else:
+                            timingRx.ConfigLclsTimingV1()
 
-                    # Startup in LCLS-I mode
-                    if self.standAloneMode:
-                        timingRx.ConfigureTpgMiniStream()
-                    else:
-                        timingRx.ConfigLclsTimingV1()
+                except Exception as e:
+                    click.secho(f'{e}', bg='red')
+                    self.stop()
+                    raise
 
                 # Read all the variables
                 self.ReadAll()
